@@ -1,14 +1,49 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mug Typography 動作確認レポート</title>
-<style>
-:root { --bg: #f5f6f8; --surface: #ffffff; --fg: #15181d; --muted: #616a76; --line: #e3e6eb; --accent: #3b5bdb; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0f1216; --surface: #171b21; --fg: #e8ebf0; --muted: #9aa3b0; --line: #262c35; --accent: #7c9cff; color-scheme: dark; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
-h1 { font-size: 24px; margin: 0 0 6px; } h2 { font-size: 18px; margin: 0 0 8px; }
-p { margin: 0 0 20px; color: var(--muted); }
-a { color: var(--accent); }
-section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; }
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-li small { display: block; color: var(--muted); }
-</style></head><body><main><h1>Mug Typography 動作確認レポート</h1><p>Mug Typography の機能仕様の要件を、版ごとに実機のテストで確かめた結果です。</p><section><h2><a href="v7.0a/">v7.0a</a></h2><ul><li><a href="v7.0a/windows/">Windows（CUDA）</a><small>890 要件のうち合格 841（不合格 11、実行できない 29、テストなし 9） · 2026-12-02 に確認（リリース前の確認）</small></li></ul></section></main></body></html>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root {
+  --bg: #faf7ff; --surface: #ffffff; --raised: #f3ecfe; --fg: #241342; --muted: #4f3e69; --faint: #6c5b85; --line: #e7dcf8; --line-strong: #d4c4ee;
+  --pass: #047857; --pass-soft: #e6f6ef; --fail: #b91c1c; --fail-soft: #fdeaea; --na: #b45309; --na-soft: #fef3dc; --none: #6c5b85; --none-soft: #f3ecfe;
+  --accent: #6d28d9; --accent-2: #7c3aed; --brand-soft: rgba(124, 58, 237, 0.12);
+  --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  --shadow: 0 6px 24px rgba(124, 58, 237, 0.06);
+  --sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --heading: "Zen Maru Gothic", "Inter", "Noto Sans JP", "Hiragino Maru Gothic ProN", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #120e1a; --surface: #1a1426; --raised: #231b33; --fg: #faf7ff; --muted: #d2c5e3; --faint: #a899bd; --line: rgba(216, 180, 254, 0.14); --line-strong: rgba(216, 180, 254, 0.24);
+  --pass: #10b981; --pass-soft: rgba(16, 185, 129, 0.14); --fail: #f87171; --fail-soft: rgba(248, 113, 113, 0.16); --na: #fbbf24; --na-soft: rgba(251, 191, 36, 0.15); --none: #a899bd; --none-soft: #231b33;
+  --accent: #d8b4fe; --accent-2: #e9d5ff; --brand-soft: rgba(216, 180, 254, 0.14);
+  --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+.site-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.site-nav div { max-width: 880px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.site-nav .site-brand { font-family: var(--heading); font-weight: 700; font-size: 15px; color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
+.site-nav .site-ctx { color: var(--muted); font-size: 13px; }
+.site-nav .nav-push { margin-left: auto; }
+.site-nav a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.site-nav a:hover { color: var(--accent-2); text-decoration: underline; }
+main { max-width: 880px; margin: 0 auto; padding: 40px 24px 56px; }
+.eyebrow { display: inline-block; margin: 0 0 8px; padding: 3px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+h1 { font-family: var(--heading); font-size: 28px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.015em; font-feature-settings: "palt" 1; word-break: auto-phrase; }
+h2 { font-family: var(--heading); font-size: 19px; margin: 0 0 12px; letter-spacing: -.01em; }
+h2 a { color: var(--fg); text-decoration: none; }
+h2 a:hover { color: var(--accent); }
+p { margin: 0 0 24px; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-2); }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+li a.card-link { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); transition: border-color .15s ease, background-color .15s ease; }
+li a.card-link:hover { border-color: var(--accent); background: var(--brand-soft); }
+li a.card-link strong { font-size: 15px; color: var(--fg); display: flex; justify-content: space-between; align-items: center; }
+li a.card-link strong::after { content: "→"; color: var(--accent); font-weight: 700; }
+li a.card-link small { display: block; color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) { .site-nav div { padding: 10px 16px; } .site-nav .nav-push { margin-left: 0; } main { padding: 28px 16px 40px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style></head><body><nav class="site-nav"><div><a class="site-brand" href="./">Mug Typography</a><span class="site-ctx">動作確認レポート</span><a class="nav-push" href="perf/">性能計測</a><a href="https://mug-typography.muglab3.com/" target="_blank" rel="noopener noreferrer">公式マニュアル</a><a href="https://muglab3.booth.pm/items/8339678" target="_blank" rel="noopener noreferrer">BOOTH</a></div></nav><main><p class="eyebrow">動作確認レポート</p><h1>Mug Typography 動作確認レポート</h1><p>Mug Typography の各機能が仕様どおりに動作するか、バージョン・OS ごとに実機で自動検証した結果を公開しています。</p><section><h2>性能計測</h2><ul><li><a class="card-link" href="perf/"><strong>性能計測レポート</strong><small>4K 書き出し相当の処理時間（中央値 ms）と GPU メモリ使用量（最大 MiB）の計測結果とプレビュー動画です。</small></a></li></ul></section><section><h2><a href="v7.0a/">v7.0a</a></h2><ul><li><a class="card-link" href="v7.0a/windows/"><strong>Windows（CUDA）</strong><small>検証した 890 項目中 841 項目が合格（不合格 11・実行できない 29・テストなし 9） · 2026-12-02 検証（リリース前の検証結果）</small></a></li></ul></section></main></body></html>
